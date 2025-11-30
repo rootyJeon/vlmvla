@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="Toward the Next Paradigm in VLM and VLA.">
+  <meta name="keywords" content="VLM, VLA, Spatial Reasoning, Multi-View, World Modeling, Robotics">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toward the Next Paradigm in VLM and VLA</title>
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-PYVRSFMDRL');
+  </script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/spatialboost.png">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="https://rootyjeon.github.io/">
+        <span class="icon">
+          <i class="fas fa-home"></i>
+        </span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<head>
+  <!-- MathJax (kept for consistency, safe to remove if not needed) -->
+  <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+          tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}
+      });
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-MML-AM_CHTML" async></script>
+</head>
+
+<!-- Hero / title section -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-2 publication-title">
+            Toward the Next Paradigm in VLM and VLA
+          </h1>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://rootyjeon.github.io/">Byungwoo Jeon</a>
+            </span>
+          </div>
+
+          <div class="is-size-6">
+            <p>
+              Creation date: <strong>2025.11.29</strong>
+            </p>
+          </div>
+
+          <br>
+
+          <div class="content has-text-justified is-size-6">
+            <p>
+              This post reflects my thoughts on research directions for VLM and VLA. I'm currently leading research that
+              addresses many of the challenges discussed here. I'm open to collaborations and internships! Please don't hesitate to reach out.
+            </p>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="mailto:imbw2024@kaist.ac.kr"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fas fa-envelope"></i>
+                  </span>
+                  <span>Contact</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/rootyJeon"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fab fa-github"></i>
+                  </span>
+                  <span>GitHub</span>
+                </a>
+              </span>
+              <!-- <span class="link-block">
+                <a href="https://scholar.google.com/"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="ai ai-google-scholar"></i>
+                  </span>
+                  <span>Scholar (Search)</span>
+                </a>
+              </span> -->
+            </div>
+          </div>
+
+        </div> <!-- column -->
+      </div> <!-- columns -->
+    </div> <!-- container -->
+  </div> <!-- hero-body -->
+</section>
+
+<!-- Main content section -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="content has-text-justified">
+
+          <div class="has-text-centered">
+            <img id="teaser" src="./static/figure/fig0.png" style="height: 100%;">
+          </div>
+          <h5 class="has-text-centered">
+            Overview of Vision-Language-Action Model
+          </h5>
+          <!-- Intro -->
+          <h2 class="title is-3" id="intro">Introduction</h2>
+          <p>
+            Despite the substantial progress in recent VLMs in multi-modal understanding, these models continue to exhibit persistent issues with visual hallucination and constrained reasoning capabilities. These fundamental limitations directly propagate to VLAs, creating bottlenecks in their performance ceiling. Addressing these challenges represents a critical frontier in current research.
+          </p>
+          <p>
+            While no golden recipe exists for constructing optimal VLMs and VLAs, the research community has converged on leveraging autoregressive modeling paradigms, primarily through Large Language Models (LLM). This architectural choice, though not strictly necessary, satisfies two essential requirements: (1) robust comprehension of natural language instructions, and (2) unified processing of perception, reasoning, and action generation. LLMs satisfy these criteria through their pre-existing language knowledge and their capacity to integrate multiple modalities via token sequences.
+          </p>
+          <p>
+            Therefore, this post analyzes challenges and proposes potential solutions within the LLM-backbone VLMs and VLAs. Specifically, the post focuses on the component-wise analysis throughout data, vision, reasoning, and action-level, respectively.
+          </p>
+
+          <!-- Data-level -->
+          <h2 class="title is-3" id="data-level">Data-level</h2>
+
+          <h3 class="title is-5" id="spatial-reasoning-data">
+            Limitations of Current Spatial Reasoning Data
+          </h3>
+          <p>
+            Early VLM research deprioritized spatial reasoning tasks, as specialized Vision Foundation Models (VFM) such as SAM and Depth Anything demonstrated superior performance on specific vision tasks. However, the advancement of robotics and autonomous driving has elevated spatial reasoning to a critical capability for VLMs.
+          </p>
+          <p>
+            Current spatial reasoning datasets predominantly employ sparse low-level signal comparisons, inducing systematic biases in trained models. Consequently, even state-of-the-art VLMs fail to achieve robust generalization in spatial reasoning. Future datasets must incorporate dense signal coverage analogous to VFM training data to address this limitation.
+          </p>
+
+          <h3 class="title is-5" id="multi-view-data">
+            Data Scarcity of Multi-View Data
+          </h3>
+          <p>
+            Multi-view data provides essential geometric priors for 3D scene understanding. Given that VLAs increasingly process multi-view inputs, robust multi-view reasoning in VLMs becomes imperative. However, such datasets suffer scarcity, and research efforts have been limited. 
+          </p>
+          <p>
+            Furthermore, some existing datasets [1] conflate camera viewpoint changes with genuine multi-view reasoning. Authentic multi-view datasets should require holistic scene comprehension through complex reasoning chains across views, transcending simple question-answering about camera transformations. The community should prioritize the development of comprehensive multi-view datasets with explicit reasoning chain annotations.
+          </p>
+
+          <h3 class="title is-5" id="video-data-vla">
+            Video Data for VLA
+          </h3>
+          <p>
+            Current VLAs predominantly formulate problems within the Markovian Decision Process (MDP) framework,
+            which fundamentally cannot resolve challenges posed by occlusions or accelerating objects. Constant-velocity
+            objects necessitate at least two temporal observations, while accelerating objects require three or more
+            frames for accurate state estimation. This limitation mandates the transition to video-based VLAs operating
+            under Partially Observable Markov Decision Process (POMDP) formulations.
+          </p>
+
+          <h3 class="title is-5" id="synthetic-data">
+            Synthetic Data Pipeline
+          </h3>
+          <p>
+            Large-scale data acquisition remains a persistent challenge in robotics research. Consequently, synthetic
+            data generation pipelines for VLA training require continued advancement. State-of-the-art video generation
+            models still struggle with synthesizing dexterous hand manipulation sequences and precise ego-centric
+            perspectives.
+          </p>
+          <p>
+            The ultimate objective is two-fold:
+            (1) VLMs must achieve comprehensive multi-view video understanding, and
+            (2) VLAs should be fine-tuned on multi-view robotic video data.
+          </p>
+
+          <!-- Vision-level -->
+          <h2 class="title is-3" id="vision-level">Vision-Level</h2>
+
+          <h3 class="title is-5" id="projection-bottleneck">
+            Projection Bottleneck Mitigation
+          </h3>
+          <p>
+            VLMs encode visual information through vision encoders, subsequently projecting selected features into
+            vision tokens for LLM consumption. This projection layer introduces an information bottleneck that
+            significantly impacts performance, particularly regarding hallucination phenomena. The bottleneck becomes
+            especially problematic with high-dimensional modalities such as video and multi-view images.
+          </p>
+          <p>
+            Recent approaches address this through various mechanisms: Qwen3-VL [2] injects visual information directly
+            into intermediate LLM layers, while VIRAL [3] employs representation alignment between visual and MLLM embeddings.
+            Research on optimal information routing and representation alignment strategies represents a crucial direction
+            for improving VLM architectures.
+          </p>
+
+          <h3 class="title is-5" id="video-tokenization">
+            Video Tokenization and Compression
+          </h3>
+          <p>
+            Video data constitutes an essential modality for multimodal understanding but presents significant
+            computational challenges due to its high dimensionality. Therefore, it is important to develop efficient video tokenizers that
+            integrate seamlessly with LLM backbone. Architectural designs should explicitly account for
+            temporal redundancy in video sequences to achieve effective compression without sacrificing relevant
+            information.
+          </p>
+
+          <h3 class="title is-5" id="spatially-aware-encoders">
+            Spatially-Aware Vision Encoders
+          </h3>
+          <p>
+            Widely adopted vision encoders (e.g., CLIP, SigLIP, and the DINO family) lack inherent spatial awareness
+            in their design. Enhancing their spatial reasoning capabilities represents an important research direction.
+            SpatialBoost [4] demonstrates one approach by leveraging the dense, hierarchical
+            properties of language to induce spatial awareness in vision encoders.
+          </p>
+          <p>
+            Deployment of such spatially enhanced encoders can achieve performance improvements across VLM and VLA applications.
+            Furthermore, incorporating temporal awareness into vision encoders represents a promising extension,
+            potentially enabling more accurate video feature extraction at the encoding stage.
+          </p>
+
+          <!-- LLM-level -->
+          <h2 class="title is-3" id="llm-level">Reasoning-Level</h2>
+
+          <h3 class="title is-5" id="language-prior">
+            Overcome Language Prior Dependency
+          </h3>
+          <p>
+            While LLMs facilitate general instruction comprehension, VLMs and VLAs built on LLM backbone exhibit
+            excessive reliance on language priors [5]. Many approaches attempt to address limitations through Chain-of-Thought
+            (CoT) reasoning or visual grounding. However, visual grounding methods often lack scalability or exhibit
+            strong model dependency, while CoT cannot provide fundamental solutions to underlying issues.
+          </p>
+
+          <h3 class="title is-5" id="no-more-explicit-cot">
+            No More Language-centric CoT
+          </h3>
+          <div class="has-text-centered">
+            <img id="teaser" src="./static/figure/fig1.png" style="height: 100%;">
+          </div>
+          <p>
+            Prior research [6] demonstrates that as VLM-generated token sequences lengthen, the model increasingly produces
+            tokens uncorrelated with visual priors. This phenomenon extends to CoT reasoning: longer reasoning chains
+            amplify language dependency rather than improving visual grounding.
+          </p>
+          <section class="hero">
+            <div class="hero-body has-text-centered">
+              <div style="display: inline-block;">
+                <img src="./static/figure/fig2.gif" style="width: 100%; height: auto;" alt="teaser gif">
+              </div>
+            </div>
+          </section>
+          <p>
+            For high-dimensional visual inputs such as video, explicitly verbalizing every visual detail is both impractical and inefficient. Therefore, the field should pivot from language-centric CoT
+            toward vision-centric reasoning mechanisms that preserve visual information throughout the reasoning process.
+          </p>
+
+          <h3 class="title is-5" id="world-modeling">
+            World Modeling
+          </h3>
+          <p>
+            VLM-based world modeling represents a critical research frontier. The capability for next-frame prediction
+            would provide an effective mechanism for learning real-world physics. Cambrian-S [7] exemplifies this direction,
+            incorporating world modeling objectives and long-context memory.
+          </p>
+          <p>
+            Future research should enable next-frame prediction while maximizing utilization of model-internal knowledge.
+            Notably, while many studies approach world modeling from a generative perspective, the inherent trade-off
+            between generation and understanding in visual representations suggests prioritizing understanding-oriented
+            objectives.
+          </p>
+          <p>
+            The success of video-based VLMs in VLA applications (e.g., GR00T-N1.5 [8] leveraging Eagle [9]) may stem from
+            effective learning of implicit real-world physics through video data. The community should rigorously
+            investigate how video understanding capabilities in VLMs transfer to and influence VLA performance.
+          </p>
+
+          <!-- Action-level -->
+          <h2 class="title is-3" id="action-level">Action-Level</h2>
+
+          <h3 class="title is-5" id="latency-reduction">
+            Latency Reduction
+          </h3>
+          <p>
+            Latency remains a fundamental challenge in VLA. The combination of autoregressive token generation in VLMs
+            with diffusion-based action generation compounds this issue. Recent work, including Fast Think-Act [10],
+            demonstrates dramatic latency reduction through optimized reasoning processes.
+          </p>
+          <p>
+            Given current research trajectories, improvements to autoregressive inference may yield greater gains than
+            optimizing diffusion inference. Systems should be designed to execute actions directly from optimal reasoning
+            processes without unnecessary computational overhead.
+          </p>
+
+          <section class="hero">
+            <div class="hero-body has-text-centered">
+              <div style="display: inline-block;">
+                <video id="teaser" autoplay muted loop playsinline height="100%">
+                  <source src="./static/figure/retry.mp4"
+                          type="video/mp4">
+                </video>
+                <h5 class="has-text-centered">
+                  Retry example from &pi;<sub>0</sub> [11]
+                </h5>
+              </div>
+            </div>
+          </section>
+
+          <h3 class="title is-5" id="retry-actions">
+            Retry Action Mechanisms
+          </h3>
+          <p>
+            Beyond impressive overall performance, &pi;<sub>0</sub> [11] exhibits noteworthy self-correction and retry
+            action capabilities. These behaviors likely emerge from training data and warrant detailed analysis in
+            follow-up research. Retry actions can be interpreted as augmentation of the reachable set, a concept
+            central in control theory.
+          </p>
+          <p>
+            Training methodologies should explicitly target retry action learning, potentially through reinforcement
+            learning over trajectory preferences.
+          </p>
+
+          <h3 class="title is-5" id="knowledge-transfer">
+            Knowledge Transfer from VLM to VLA
+          </h3>
+          <p>
+            The interface between VLM and action generator critically impacts overall system performance. MetaQuery
+            provides a promising approach through learnable query sets that unify understanding and generation.
+            This mechanism enables effective knowledge transfer from frozen MLLM backbones to diffusion models,
+            as demonstrated by HAMLET's [12] VLA performance improvements.
+          </p>
+          <p>
+            Future research should explore latent-level mechanisms for connecting future consequence predictions
+            from world models to action generators, ensuring comprehensive knowledge transfer throughout the VLA pipeline.
+          </p>
+
+          <h3 class="title is-5" id="online-rl">
+            Online Reinforcement Learning
+          </h3>
+          <p>
+            Online RL represents a transformative opportunity for VLA development. Supervised fine-tuning (SFT) on
+            offline demonstrations alone cannot adequately address misalignment, long-horizon planning, and domain
+            shift challenges.
+          </p>
+          <p>
+            Online RL enables active environment exploration and successful trajectory collection, allowing policies
+            to adapt to the specific dynamics, friction characteristics, and sensor noise profiles of particular
+            simulators or robot hardware. This approach improves generalization to novel objects and layouts while
+            enhancing long-term planning quality through trajectory-level critics or flow-based policy updates,
+            consistently outperforming SFT-only approaches in open-world task performance.
+          </p>
+
+          <!-- Conclusion -->
+          <h2 class="title is-3" id="conclusion">Conclusion</h2>
+          <p>
+            The emergence of foundation models has enabled us to tackle real-world problems at unprecedented scales.
+            Through systematic investigation of the challenges outlined in this post, I look forward to seeing the
+            community develop more capable systems that effectively address complex real-world problems across
+            perception, reasoning, and action.
+          </p>
+          
+          <br><br><br><br>
+
+          <h2 class=""title is-3" id="references">References</h2>
+          <p>
+            [1] BLINK: Multimodal Large Language Models Can See but Not Perceive, Fu et al., ECCV 24' <br>
+            [2] Qwen3-VL Technical Report, Bai et al., arXiv 25' <br>
+            [3] Visual Representation Alignment for Multimodal Large Language Models, Yoon et al., arXiv 25' <br>
+            [4] Enhancing Visual Representation through Language-Guided Reasoning, Jeon et al., NeurIPSW 25' <br>
+            [5] Vision Language Models are Biased. Vo et al., ICMLW 25' <br>
+            [6] Multi-modal Hallucination Control by Visual Information Grounding, Favero et al., CVPR 24' <br>
+            [7] Towards Spatial Supersensing in Video, Yang et al., arXiv 25' <br>
+            [8] An Open Foundation Model for Generalist Humanoid Robots, Bjorck et al., arXiv 25' <br>
+            [9] Boosting Long-Context Post-Training for Frontier Vision-Language Models, Chen et al., NeurIPS 25' <br>
+            [10] Fast-ThinkAct: Efficient Vision-Language-Action Reasoning via Verbalizable Latent Planning, Huang et al., arXiv 25' <br>
+            [11] A Vision-Language-Action Flow Model for General Robot Control, Black et al., arXiv 24' <br>
+            [12] Switch your Vision-Language-Action Model into a History-Aware Policy, Koo et al., arXiv 25' <br>
+            * Time Square Video from https://pin.it/6mxLReBTc
+          </p>
+
+        </div> <!-- content -->
+      </div> <!-- column -->
+    </div> <!-- columns -->
+  </div> <!-- container -->
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link" href="https://github.com/rootyJeon" class="external-link">
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            The source code of this webpage is adapted from
+            <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>,
+            licensed under a
+            <a rel="license"
+               href="http://creativecommons.org/licenses/by-sa/4.0/">
+              Creative Commons Attribution-ShareAlike 4.0 International License
+            </a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
